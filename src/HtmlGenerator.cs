@@ -36,7 +36,7 @@ namespace ResumeStudio
             if (!string.IsNullOrEmpty(outDir) && !Directory.Exists(outDir)) Directory.CreateDirectory(outDir);
 
             string accent = NormalizeAccent(d.Accent);
-            string name = string.IsNullOrWhiteSpace(d.Name) ? "رزومه" : d.Name.Trim();
+            string name = string.IsNullOrWhiteSpace(d.Name) ? Lang.T("رزومه") : d.Name.Trim();
             string title = d.Title ?? "";
             string tagline = d.Tagline ?? "";
 
@@ -61,7 +61,7 @@ namespace ResumeStudio
             }
 
             StringBuilder sb = new StringBuilder();
-            sb.Append("<!DOCTYPE html>\n<html lang=\"fa\" dir=\"rtl\">\n<head>\n");
+            sb.Append("<!DOCTYPE html>\n<html lang=\"").Append(Lang.IsFa ? "fa" : "en").Append("\" dir=\"").Append(Lang.IsFa ? "rtl" : "ltr").Append("\">\n<head>\n");
             sb.Append("<meta charset=\"utf-8\" />\n");
             sb.Append("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n");
             // تم پیش‌فرض از تنظیم «تم صفحه» در پروژه می‌آید؛ انتخاب ذخیره‌شده بازدیدکننده اولویت دارد.
@@ -82,14 +82,14 @@ namespace ResumeStudio
 
             // ---- نوار ناوبری بالا (تماس، بخش‌ها، کیوآرکد، تم، چاپ) ----
             sb.Append("<nav class=\"topnav\"><div class=\"inner\"><div class=\"nav-links\">\n");
-            if (showContact) sb.Append("<a class=\"chip\" href=\"#sec-contact\">\u2709\uFE0F تماس با من</a>\n");
+            if (showContact) sb.Append("<a class=\"chip\" href=\"#sec-contact\">").Append(Lang.T("\u2709\uFE0F تماس با من")).Append("</a>\n");
             foreach (SectionState s in rendered)
             {
                 string icon = IconOf(s.Key);
-                sb.Append("<a class=\"chip\" href=\"#sec-").Append(s.Key).Append("\">").Append(icon).Append(" ").Append(E(s.Title)).Append("</a>\n");
+                sb.Append("<a class=\"chip\" href=\"#sec-").Append(s.Key).Append("\">").Append(icon).Append(" ").Append(E(Lang.T(s.Title))).Append("</a>\n");
             }
-            string themeBtn = lightTheme ? "\uD83C\uDF19 تم تیره" : "\u2600\uFE0F تم روشن";
-            sb.Append("</div><button id=\"qr-btn\" class=\"btn ghost qr-only\" type=\"button\" aria-label=\"نمایش کیوآرکد صفحه\">\uD83D\uDCF1 کیوآرکد</button><button id=\"theme-btn\" class=\"btn ghost\" type=\"button\" aria-label=\"تغییر تم روشن و تیره\">").Append(themeBtn).Append("</button><button class=\"btn\" type=\"button\" onclick=\"window.print()\">\uD83D\uDDA8\uFE0F چاپ / PDF</button></div></nav>\n");
+            string themeBtn = lightTheme ? Lang.T("\uD83C\uDF19 تم تیره") : Lang.T("\u2600\uFE0F تم روشن");
+            sb.Append("</div><button id=\"qr-btn\" class=\"btn ghost qr-only\" type=\"button\" aria-label=\"").Append(E(Lang.T("نمایش کیوآرکد صفحه"))).Append("\">").Append(Lang.T("\uD83D\uDCF1 کیوآرکد")).Append("</button><button id=\"theme-btn\" class=\"btn ghost\" type=\"button\" aria-label=\"").Append(E(Lang.T("تغییر تم روشن و تیره"))).Append("\">").Append(E(themeBtn)).Append("</button><button class=\"btn\" type=\"button\" onclick=\"window.print()\">").Append(Lang.T("\uD83D\uDDA8\uFE0F چاپ / PDF")).Append("</button></div></nav>\n");
 
             sb.Append("<main class=\"wrap\">\n");
 
@@ -99,10 +99,10 @@ namespace ResumeStudio
             {
                 string photo = PhotoUrl(d.Photo, outDir, warnings);
                 if (photo != null)
-                    sb.Append("<div class=\"avatar\"><img class=\"zoomable\" src=\"").Append(E(photo)).Append("\" alt=\"").Append(E(name)).Append("\" title=\"برای بزرگنمایی کلیک کنید\" /></div>\n");
+                    sb.Append("<div class=\"avatar\"><img class=\"zoomable\" src=\"").Append(E(photo)).Append("\" alt=\"").Append(E(name)).Append("\" title=\"").Append(E(Lang.T("برای بزرگنمایی کلیک کنید"))).Append("\" /></div>\n");
                 else
                 {
-                    string initial = name.Length > 0 ? name.Substring(0, 1) : "ر";
+                    string initial = name.Length > 0 ? name.Substring(0, 1) : Lang.T("ر");
                     sb.Append("<div class=\"avatar initials\"><span>").Append(E(initial)).Append("</span></div>\n");
                 }
             }
@@ -141,7 +141,7 @@ namespace ResumeStudio
             foreach (SectionState s in rendered)
             {
                 sb.Append("<section class=\"card\" id=\"sec-").Append(s.Key).Append("\">\n");
-                sb.Append("<h2 class=\"sec-title\"><span class=\"ico\">").Append(IconOf(s.Key)).Append("</span><span>").Append(E(s.Title)).Append("</span></h2>\n");
+                sb.Append("<h2 class=\"sec-title\"><span class=\"ico\">").Append(IconOf(s.Key)).Append("</span><span>").Append(E(Lang.T(s.Title))).Append("</span></h2>\n");
                 sb.Append(bodies[s.Key]);
                 sb.Append("</section>\n");
             }
@@ -154,12 +154,12 @@ namespace ResumeStudio
             sb.Append("</footer>\n");
             sb.Append("</main>\n");
 
-            sb.Append("<div id=\"lightbox\" role=\"dialog\" aria-modal=\"true\" aria-label=\"نمایش تصویر\"><div class=\"lb-pop\"><button id=\"lb-close\" class=\"close\" type=\"button\" aria-label=\"بستن\">\u2715</button><img id=\"lb-img\" alt=\"\" /><div id=\"lb-cap\" class=\"cap\"></div></div></div>\n");
-            sb.Append("<div id=\"qrbox\" role=\"dialog\" aria-modal=\"true\" aria-label=\"کیوآرکد این صفحه\"><div class=\"qr-pop\"><button id=\"qr-close\" class=\"close\" type=\"button\" aria-label=\"بستن\">\u2715</button><div class=\"qr-title\">این کیوآرکد را با دوربین گوشی اسکن کنید تا همین صفحه باز شود.</div><canvas id=\"qr-canvas\" width=\"240\" height=\"240\"></canvas><div id=\"qr-url\" class=\"qr-url\"></div></div></div>\n");
+            sb.Append("<div id=\"lightbox\" role=\"dialog\" aria-modal=\"true\" aria-label=\"").Append(E(Lang.T("نمایش تصویر"))).Append("\"><div class=\"lb-pop\"><button id=\"lb-close\" class=\"close\" type=\"button\" aria-label=\"").Append(E(Lang.T("بستن"))).Append("\">\u2715</button><img id=\"lb-img\" alt=\"\" /><div id=\"lb-cap\" class=\"cap\"></div></div></div>\n");
+            sb.Append("<div id=\"qrbox\" role=\"dialog\" aria-modal=\"true\" aria-label=\"").Append(E(Lang.T("کیوآرکد این صفحه"))).Append("\"><div class=\"qr-pop\"><button id=\"qr-close\" class=\"close\" type=\"button\" aria-label=\"").Append(E(Lang.T("بستن"))).Append("\">\u2715</button><div class=\"qr-title\">").Append(E(Lang.T("این کیوآرکد را با دوربین گوشی اسکن کنید تا همین صفحه باز شود."))).Append("</div><canvas id=\"qr-canvas\" width=\"240\" height=\"240\"></canvas><div id=\"qr-url\" class=\"qr-url\"></div></div></div>\n");
 
             sb.Append("<script>\n");
             sb.Append(QrScript);
-            sb.Append(Script);
+            sb.Append(Script.Replace("__THEME_DARK__", JsText(Lang.T("\uD83C\uDF19 تم تیره"))).Replace("__THEME_LIGHT__", JsText(Lang.T("\u2600\uFE0F تم روشن"))).Replace("__QR_ERR__", JsText(Lang.T("ساخت کیوآرکد ممکن نشد."))));
             sb.Append("</script>\n</body>\n</html>\n");
 
             File.WriteAllText(full, sb.ToString(), new UTF8Encoding(false));
@@ -185,6 +185,13 @@ namespace ResumeStudio
             if (!string.IsNullOrEmpty(accent) && Regex.IsMatch(accent.Trim(), "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"))
                 return accent.Trim();
             return "#7c5cff";
+        }
+
+        /// <summary>امن کردن متن برای قرار گرفتن داخل رشته JavaScript.</summary>
+        static string JsText(string s)
+        {
+            if (s == null) return "";
+            return s.Replace("\\", "\\\\").Replace("'", "\\'").Replace("\r", " ").Replace("\n", " ");
         }
 
         /// <summary>escape کردن کاراکترهای ویژه HTML در متن.</summary>
@@ -274,7 +281,7 @@ namespace ResumeStudio
                 return p;
             if (!File.Exists(p))
             {
-                warnings.Add("فایل عکس پروفایل پیدا نشد: " + p);
+                warnings.Add(Lang.T("فایل عکس پروفایل پیدا نشد: ") + p);
                 return null;
             }
             try
@@ -287,7 +294,7 @@ namespace ResumeStudio
             }
             catch (Exception ex)
             {
-                warnings.Add("خطا در کپی عکس پروفایل: " + ex.Message);
+                warnings.Add(Lang.T("خطا در کپی عکس پروفایل: ") + ex.Message);
                 return null;
             }
         }
@@ -480,7 +487,7 @@ namespace ResumeStudio
                 }
                 else if (!File.Exists(src))
                 {
-                    warnings.Add("فایل رسانه پیدا نشد: " + src);
+                    warnings.Add(Lang.T("فایل رسانه پیدا نشد: ") + src);
                     continue;
                 }
                 else if (m.Embed)
@@ -491,7 +498,7 @@ namespace ResumeStudio
                     }
                     catch (Exception ex)
                     {
-                        warnings.Add("خطا در خواندن " + src + ": " + ex.Message);
+                        warnings.Add(Lang.T("خطا در خواندن ") + src + ": " + ex.Message);
                         continue;
                     }
                 }
@@ -506,7 +513,7 @@ namespace ResumeStudio
                     }
                     catch (Exception ex)
                     {
-                        warnings.Add("خطا در کپی " + src + ": " + ex.Message);
+                        warnings.Add(Lang.T("خطا در کپی ") + src + ": " + ex.Message);
                         continue;
                     }
                 }
@@ -515,7 +522,7 @@ namespace ResumeStudio
                 if (isVideo)
                     sb.Append("<figure><video controls preload=\"metadata\" src=\"").Append(E(url)).Append("\"></video>").Append(cap).Append("</figure>\n");
                 else
-                    sb.Append("<figure><img class=\"zoomable\" src=\"").Append(E(url)).Append("\" alt=\"").Append(E((m.Caption ?? "").Trim())).Append("\" title=\"برای بزرگنمایی کلیک کنید\" loading=\"lazy\" />").Append(cap).Append("</figure>\n");
+                    sb.Append("<figure><img class=\"zoomable\" src=\"").Append(E(url)).Append("\" alt=\"").Append(E((m.Caption ?? "").Trim())).Append("\" title=\"").Append(E(Lang.T("برای بزرگنمایی کلیک کنید"))).Append("\" loading=\"lazy\" />").Append(cap).Append("</figure>\n");
                 rendered++;
             }
             sb.Append("</div>\n");
@@ -561,6 +568,10 @@ html[data-theme=""light""] .glow{opacity:.16}
 .contact{display:inline-flex;gap:5px;align-items:center;font-size:.8rem;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;transition:border-color .2s,color .2s}
 a.contact:hover{border-color:var(--accent);color:var(--chip-hover)}
 .contact b{font-weight:600;color:var(--muted)}
+html[dir=""ltr""] .timeline{padding-right:0;padding-left:24px}
+html[dir=""ltr""] .timeline:before{right:auto;left:4px}
+html[dir=""ltr""] .job:before{right:auto;left:-24px}
+html[dir=""ltr""] .job ul,html[dir=""ltr""] .simple-list{padding-right:0;padding-left:18px}
 h2.sec-title{display:flex;align-items:center;gap:10px;font-size:1.12rem;font-weight:700;margin:0 0 18px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
 h2.sec-title .ico{font-size:1.1rem;line-height:1}
 .lead{margin:0;color:var(--text-soft);font-size:.93rem}
@@ -854,7 +865,7 @@ function drawQr(canvas,text){
         const string Script = @"
 (function(){
   var root=document.documentElement, tbtn=document.getElementById('theme-btn');
-  function themeLabel(light){ if(tbtn) tbtn.textContent = light ? '\uD83C\uDF19 تم تیره' : '\u2600\uFE0F تم روشن'; }
+  function themeLabel(light){ if(tbtn) tbtn.textContent = light ? '__THEME_DARK__' : '__THEME_LIGHT__'; }
   function setTheme(light, save){
     if(light) root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme');
     themeLabel(light);
@@ -873,7 +884,7 @@ function drawQr(canvas,text){
       if(qrUrl) qrUrl.textContent=location.href;
       if(!qrReady){
         qrReady=true;
-        try{ drawQr(qrCanvas, location.href); }catch(e){ if(qrUrl) qrUrl.textContent='ساخت کیوآرکد ممکن نشد.'; }
+        try{ drawQr(qrCanvas, location.href); }catch(e){ if(qrUrl) qrUrl.textContent='__QR_ERR__'; }
       }
       qrBox.classList.add('open');
     });

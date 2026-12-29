@@ -45,6 +45,10 @@ html[data-theme="light"] .glow{opacity:.16}
 .contact{display:inline-flex;gap:5px;align-items:center;font-size:.8rem;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;transition:border-color .2s,color .2s}
 a.contact:hover{border-color:var(--accent);color:var(--chip-hover)}
 .contact b{font-weight:600;color:var(--muted)}
+html[dir="ltr"] .timeline{padding-right:0;padding-left:24px}
+html[dir="ltr"] .timeline:before{right:auto;left:4px}
+html[dir="ltr"] .job:before{right:auto;left:-24px}
+html[dir="ltr"] .job ul,html[dir="ltr"] .simple-list{padding-right:0;padding-left:18px}
 h2.sec-title{display:flex;align-items:center;gap:10px;font-size:1.12rem;font-weight:700;margin:0 0 18px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
 h2.sec-title .ico{font-size:1.1rem;line-height:1}
 .lead{margin:0;color:var(--text-soft);font-size:.93rem}
@@ -454,7 +458,7 @@ function drawQr(canvas,text){
 
 (function(){
   var root=document.documentElement, tbtn=document.getElementById('theme-btn');
-  function themeLabel(light){ if(tbtn) tbtn.textContent = light ? '\uD83C\uDF19 تم تیره' : '\u2600\uFE0F تم روشن'; }
+  function themeLabel(light){ if(tbtn) tbtn.textContent = light ? '🌙 تم تیره' : '☀️ تم روشن'; }
   function setTheme(light, save){
     if(light) root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme');
     themeLabel(light);
