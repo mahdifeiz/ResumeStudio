@@ -39,6 +39,7 @@
   <ItemGroup>
     <Compile Include="src\Json.cs" />
     <Compile Include="src\Model.cs" />
+    <Compile Include="src\Lang.cs" />
     <Compile Include="src\HtmlGenerator.cs" />
     <Compile Include="src\MainForm.cs">
       <SubType>Form</SubType>

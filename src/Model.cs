@@ -6,11 +6,14 @@ using System.Text;
 
 namespace ResumeStudio
 {
+    /// <summary>یک مورد اطلاعات تماس (عنوان، مقدار و نشانی اینترنتی).</summary>
     public class ContactItem
     {
         public string Label = "";
         public string Value = "";
         public string Url = "";
+
+        /// <summary>متن نمایشی این مورد در فهرست‌ها.</summary>
         public override string ToString()
         {
             if (string.IsNullOrEmpty(Value)) return Label ?? "";
@@ -19,13 +22,17 @@ namespace ResumeStudio
         }
     }
 
+    /// <summary>یک دسته از مهارت‌ها همراه با فهرست موارد.</summary>
     public class SkillGroup
     {
         public string Category = "";
         public string Items = "";
-        public override string ToString() { return string.IsNullOrEmpty(Category) ? "(بدون عنوان)" : Category; }
+
+        /// <summary>متن نمایشی در فهرست مهارت‌ها.</summary>
+        public override string ToString() { return string.IsNullOrEmpty(Category) ? Lang.T("(بدون عنوان)") : Category; }
     }
 
+    /// <summary>یک سابقه شغلی.</summary>
     public class Job
     {
         public string Role = "";
@@ -33,36 +40,47 @@ namespace ResumeStudio
         public string Location = "";
         public string Period = "";
         public string Bullets = "";
+
+        /// <summary>متن نمایشی در فهرست سوابق شغلی.</summary>
         public override string ToString()
         {
-            if (string.IsNullOrEmpty(Role)) return string.IsNullOrEmpty(Org) ? "(بدون عنوان)" : Org;
+            if (string.IsNullOrEmpty(Role)) return string.IsNullOrEmpty(Org) ? Lang.T("(بدون عنوان)") : Org;
             if (string.IsNullOrEmpty(Org)) return Role;
             return Role + " | " + Org;
         }
     }
 
+    /// <summary>یک مورد تحصیلی.</summary>
     public class Edu
     {
         public string Degree = "";
         public string School = "";
         public string Period = "";
         public string Description = "";
-        public override string ToString() { return string.IsNullOrEmpty(Degree) ? (string.IsNullOrEmpty(School) ? "(بدون عنوان)" : School) : Degree; }
+
+        /// <summary>متن نمایشی در فهرست تحصیلات.</summary>
+        public override string ToString() { return string.IsNullOrEmpty(Degree) ? (string.IsNullOrEmpty(School) ? Lang.T("(بدون عنوان)") : School) : Degree; }
     }
 
+    /// <summary>یک گواهینامه.</summary>
     public class Cert
     {
         public string Title = "";
         public string Issuer = "";
         public string Date = "";
         public string Description = "";
-        public override string ToString() { return string.IsNullOrEmpty(Title) ? "(بدون عنوان)" : Title; }
+
+        /// <summary>متن نمایشی در فهرست گواهینامه‌ها.</summary>
+        public override string ToString() { return string.IsNullOrEmpty(Title) ? Lang.T("(بدون عنوان)") : Title; }
     }
 
+    /// <summary>یک زبان و سطح آن.</summary>
     public class LanguageItem
     {
         public string Name = "";
         public string Level = "";
+
+        /// <summary>متن نمایشی در فهرست زبان‌ها.</summary>
         public override string ToString()
         {
             if (string.IsNullOrEmpty(Level)) return Name;
@@ -71,16 +89,21 @@ namespace ResumeStudio
         }
     }
 
+    /// <summary>یک تصویر یا ویدیوی گالری.</summary>
     public class MediaItem
     {
-        public string Type = "image";   // image | video
-        public string Source = "file";  // file | url
-        public string Data = "";        // file path or url
-        public string Caption = "";
-        public bool Embed = false;      // false = copied to assets/ beside the HTML, true = base64 inside HTML
+        public string Type = "image";   // image | video (نوع رسانه)
+        public string Source = "file";  // file | url (منبع: فایل محلی یا نشانی اینترنتی)
+        public string Data = "";        // مسیر فایل یا نشانی اینترنتی
+        public string Caption = "";     // عنوان و توضیحات
+        public bool Embed = false;      // false = کپی در پوشه assets کنار HTML، true = base64 داخل HTML
+
+        /// <summary>متن نمایشی در فهرست رسانه‌ها.</summary>
         public override string ToString()
         {
-            string prefix = Type == "video" ? "[ویدیو] " : "[تصویر] ";
+            // پیشوند نوع رسانه.
+            string prefix = Type == "video" ? Lang.T("[ویدیو] ") : Lang.T("[تصویر] ");
+            // نام نمایشی: عنوان، و اگر خالی بود نام فایل یا نشانی.
             string name = Caption ?? "";
             if (string.IsNullOrWhiteSpace(name))
             {
@@ -92,14 +115,18 @@ namespace ResumeStudio
         }
     }
 
+    /// <summary>وضعیت یک بخش رزومه: کلید، عنوان و نمایش در خروجی.</summary>
     public class SectionState
     {
         public string Key = "";
         public string Title = "";
         public bool Visible = true;
+
+        /// <summary>متن نمایشی در فهرست بخش‌ها.</summary>
         public override string ToString() { return Title ?? Key; }
     }
 
+    /// <summary>همه داده‌های یک رزومه: اطلاعات شخصی، بخش‌ها و تنظیمات ظاهری.</summary>
     public class ResumeData
     {
         public string Name = "";
@@ -122,8 +149,10 @@ namespace ResumeStudio
         public List<SectionState> Sections = new List<SectionState>();
     }
 
+    /// <summary>خواندن، نوشتن و ساخت داده نمونه برای پروژه رزومه.</summary>
     public static class ResumeIO
     {
+        /// <summary>عنوان پیش‌فرض هر بخش بر اساس کلید آن (به فارسی، چون بخشی از داده پروژه است).</summary>
         public static string DefaultTitle(string key)
         {
             switch (key)
@@ -141,9 +170,14 @@ namespace ResumeStudio
             return null;
         }
 
+        /// <summary>
+        /// فهرست بخش‌ها را کامل می‌کند: بخش‌های نامعتبر و تکراری را حذف می‌کند،
+        /// عنوان خالی را پیش‌فرض می‌گذارد و بخش‌های جاافتاده را اضافه می‌کند.
+        /// </summary>
         public static void EnsureSections(ResumeData d)
         {
             List<SectionState> result = new List<SectionState>();
+            // بررسی بخش‌های موجود.
             foreach (SectionState s in d.Sections)
             {
                 if (s == null || string.IsNullOrEmpty(s.Key)) continue;
@@ -154,6 +188,7 @@ namespace ResumeStudio
                 if (string.IsNullOrWhiteSpace(s.Title)) s.Title = DefaultTitle(s.Key);
                 result.Add(s);
             }
+            // ترتیب استاندارد کلیدها و اضافه کردن بخش‌های جاافتاده.
             string[] keys = new string[] { "contact", "summary", "skills", "experience", "education", "certificates", "research", "languages", "media" };
             foreach (string k in keys)
             {
@@ -164,27 +199,32 @@ namespace ResumeStudio
             d.Sections = result;
         }
 
+        /// <summary>خواندن پروژه از فایل JSON.</summary>
         public static ResumeData Load(string path)
         {
             string json = File.ReadAllText(path, Encoding.UTF8);
             return FromJson(json);
         }
 
+        /// <summary>ذخیره پروژه در فایل JSON (بدون BOM).</summary>
         public static void Save(string path, ResumeData d)
         {
             EnsureSections(d);
             if (d.Sections.Count > 0 && d.Sections[0].Visible)
             {
-                // keep the "contact" section visible flag tied to the contacts block only
+                // نمایش بخش «اطلاعات تماس» فقط به نوار تماس در سربرگ مربوط است.
             }
+            // ساخت پوشه مقصد اگر وجود ندارد.
             string dir = Path.GetDirectoryName(Path.GetFullPath(path));
             if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
             File.WriteAllText(path, ToJson(d), new UTF8Encoding(false));
         }
 
+        /// <summary>تبدیل داده‌های رزومه به متن JSON.</summary>
         public static string ToJson(ResumeData d)
         {
             Dictionary<string, object> root = new Dictionary<string, object>();
+            // اطلاعات پایه.
             root["name"] = d.Name ?? "";
             root["title"] = d.Title ?? "";
             root["tagline"] = d.Tagline ?? "";
@@ -194,6 +234,7 @@ namespace ResumeStudio
             root["footer"] = d.Footer ?? "";
             root["summary"] = d.Summary ?? "";
 
+            // اطلاعات تماس.
             List<object> contacts = new List<object>();
             foreach (ContactItem c in d.Contacts)
             {
@@ -205,6 +246,7 @@ namespace ResumeStudio
             }
             root["contacts"] = contacts;
 
+            // مهارت‌ها.
             List<object> skills = new List<object>();
             foreach (SkillGroup s in d.Skills)
             {
@@ -215,6 +257,7 @@ namespace ResumeStudio
             }
             root["skills"] = skills;
 
+            // سوابق شغلی.
             List<object> exp = new List<object>();
             foreach (Job j in d.Experience)
             {
@@ -228,6 +271,7 @@ namespace ResumeStudio
             }
             root["experience"] = exp;
 
+            // تحصیلات.
             List<object> edu = new List<object>();
             foreach (Edu e in d.Education)
             {
@@ -240,6 +284,7 @@ namespace ResumeStudio
             }
             root["education"] = edu;
 
+            // گواهینامه‌ها.
             List<object> certs = new List<object>();
             foreach (Cert c in d.Certificates)
             {
@@ -252,10 +297,12 @@ namespace ResumeStudio
             }
             root["certificates"] = certs;
 
+            // پژوهش‌ها و مقالات.
             List<object> research = new List<object>();
             foreach (string r in d.Research) research.Add(r ?? "");
             root["research"] = research;
 
+            // زبان‌ها.
             List<object> langs = new List<object>();
             foreach (LanguageItem l in d.Languages)
             {
@@ -266,6 +313,7 @@ namespace ResumeStudio
             }
             root["languages"] = langs;
 
+            // رسانه‌ها.
             List<object> media = new List<object>();
             foreach (MediaItem m in d.Media)
             {
@@ -279,6 +327,7 @@ namespace ResumeStudio
             }
             root["media"] = media;
 
+            // بخش‌ها.
             List<object> sections = new List<object>();
             foreach (SectionState s in d.Sections)
             {
@@ -293,12 +342,14 @@ namespace ResumeStudio
             return Json.Serialize(root);
         }
 
+        /// <summary>تبدیل متن JSON به داده‌های رزومه.</summary>
         public static ResumeData FromJson(string json)
         {
             Dictionary<string, object> root = Json.Parse(json) as Dictionary<string, object>;
             if (root == null) throw new FormatException("ساختار فایل پروژه معتبر نیست.");
 
             ResumeData d = new ResumeData();
+            // اطلاعات پایه.
             d.Name = S(root, "name");
             d.Title = S(root, "title");
             d.Tagline = S(root, "tagline");
@@ -308,26 +359,34 @@ namespace ResumeStudio
             d.Footer = S(root, "footer");
             d.Summary = S(root, "summary");
 
+            // اطلاعات تماس.
             foreach (Dictionary<string, object> o in Arr(root, "contacts"))
                 d.Contacts.Add(new ContactItem { Label = S(o, "label"), Value = S(o, "value"), Url = S(o, "url") });
 
+            // مهارت‌ها.
             foreach (Dictionary<string, object> o in Arr(root, "skills"))
                 d.Skills.Add(new SkillGroup { Category = S(o, "category"), Items = S(o, "items") });
 
+            // سوابق شغلی.
             foreach (Dictionary<string, object> o in Arr(root, "experience"))
                 d.Experience.Add(new Job { Role = S(o, "role"), Org = S(o, "org"), Location = S(o, "location"), Period = S(o, "period"), Bullets = S(o, "bullets") });
 
+            // تحصیلات.
             foreach (Dictionary<string, object> o in Arr(root, "education"))
                 d.Education.Add(new Edu { Degree = S(o, "degree"), School = S(o, "school"), Period = S(o, "period"), Description = S(o, "description") });
 
+            // گواهینامه‌ها.
             foreach (Dictionary<string, object> o in Arr(root, "certificates"))
                 d.Certificates.Add(new Cert { Title = S(o, "title"), Issuer = S(o, "issuer"), Date = S(o, "date"), Description = S(o, "description") });
 
+            // پژوهش‌ها و مقالات.
             d.Research.AddRange(StrArr(root, "research"));
 
+            // زبان‌ها.
             foreach (Dictionary<string, object> o in Arr(root, "languages"))
                 d.Languages.Add(new LanguageItem { Name = S(o, "name"), Level = S(o, "level") });
 
+            // رسانه‌ها.
             foreach (Dictionary<string, object> o in Arr(root, "media"))
             {
                 MediaItem m = new MediaItem();
@@ -339,6 +398,7 @@ namespace ResumeStudio
                 d.Media.Add(m);
             }
 
+            // بخش‌ها.
             foreach (Dictionary<string, object> o in Arr(root, "sections"))
                 d.Sections.Add(new SectionState { Key = S(o, "key"), Title = S(o, "title"), Visible = B(o, "visible", true) });
 
@@ -346,8 +406,9 @@ namespace ResumeStudio
             return d;
         }
 
-        // ---------------- helpers ----------------
+        // ---------------- توابع کمکی ----------------
 
+        /// <summary>خواندن یک مقدار رشته‌ای از دیکشنری.</summary>
         static string S(Dictionary<string, object> o, string key, string def = "")
         {
             object v;
@@ -360,6 +421,7 @@ namespace ResumeStudio
             return def;
         }
 
+        /// <summary>خواندن یک مقدار بولی از دیکشنری.</summary>
         static bool B(Dictionary<string, object> o, string key, bool def)
         {
             object v;
@@ -367,6 +429,7 @@ namespace ResumeStudio
             return def;
         }
 
+        /// <summary>خواندن یک آرایه از شیءها (مثل فهرست اطلاعات تماس یا سوابق شغلی).</summary>
         static List<Dictionary<string, object>> Arr(Dictionary<string, object> o, string key)
         {
             List<Dictionary<string, object>> res = new List<Dictionary<string, object>>();
@@ -386,6 +449,7 @@ namespace ResumeStudio
             return res;
         }
 
+        /// <summary>خواندن یک آرایه از رشته‌ها (مثل فهرست پژوهش‌ها).</summary>
         static List<string> StrArr(Dictionary<string, object> o, string key)
         {
             List<string> res = new List<string>();
@@ -406,30 +470,36 @@ namespace ResumeStudio
             return res;
         }
 
-        // ---------------- sample ----------------
+        // ---------------- داده نمونه ----------------
 
+        /// <summary>ساخت یک رزومه نمونه کامل برای شروع کار.</summary>
         public static ResumeData CreateSample()
         {
             ResumeData d = new ResumeData();
+            // اطلاعات پایه.
             d.Name = "مهسا کریمی";
             d.Title = "توسعه‌دهنده نرم‌افزار";
             d.Tagline = "ساخت وب‌اپلیکیشن‌های سریع و تمیز با C# و .NET";
             d.Accent = "#6c8cff";
             d.Footer = "این رزومه با استودیو رزومه ساخته شده است.";
 
+            // اطلاعات تماس نمونه.
             d.Contacts.Add(new ContactItem { Label = "شماره تماس", Value = "۰۹۱۲ ۰۰۰ ۰۰۰۰", Url = "tel:+989120000000" });
             d.Contacts.Add(new ContactItem { Label = "ایمیل", Value = "mahsa@example.com", Url = "mailto:mahsa@example.com" });
             d.Contacts.Add(new ContactItem { Label = "شهر", Value = "تهران" });
             d.Contacts.Add(new ContactItem { Label = "لینکدین", Value = "linkedin.com/in/mahsa-karimi", Url = "https://linkedin.com/in/mahsa-karimi" });
             d.Contacts.Add(new ContactItem { Label = "گیت‌هاب", Value = "github.com/mahsakarimi", Url = "https://github.com/mahsakarimi" });
 
+            // متن درباره من.
             d.Summary = "توسعه‌دهنده نرم‌افزار با ۴ سال تجربه در طراحی و توسعه وب‌اپلیکیشن‌های سازمانی با C# و ASP.NET Core. علاقه‌مند به کد تمیز، تست خودکار و تجربه کاربری خوب. تجربه کار تیمی در پروژه‌های چابک و ارتباط مؤثر با تیم محصول.";
 
+            // مهارت‌ها.
             d.Skills.Add(new SkillGroup { Category = "زبان‌ها و چارچوب‌ها", Items = "C#، .NET 8، ASP.NET Core، Entity Framework Core، JavaScript، TypeScript" });
             d.Skills.Add(new SkillGroup { Category = "پایگاه داده", Items = "SQL Server، PostgreSQL، Redis" });
             d.Skills.Add(new SkillGroup { Category = "ابزارها", Items = "Git، Docker، Azure DevOps، REST API، xUnit" });
             d.Skills.Add(new SkillGroup { Category = "مهارت‌های نرم", Items = "کار تیمی، حل مسئله، مستندسازی" });
 
+            // سوابق شغلی نمونه.
             Job j1 = new Job();
             j1.Role = "توسعه‌دهنده ارشد نرم‌افزار";
             j1.Org = "شرکت داده‌پردازان آریا";
@@ -446,14 +516,18 @@ namespace ResumeStudio
             j2.Bullets = "توسعه پنل مدیریت فروشگاه اینترنتی با ASP.NET MVC و SQL Server\nپیاده‌سازی درگاه پرداخت و سیستم ارسال خودکار پیامک\nهمکاری با تیم طراحی برای بهبود سرعت بارگذاری صفحات";
             d.Experience.Add(j2);
 
+            // تحصیلات نمونه.
             d.Education.Add(new Edu { Degree = "کارشناسی مهندسی نرم‌افزار", School = "دانشگاه تهران", Period = "۱۳۹۶ تا ۱۴۰۰", Description = "پروژه پایانی: سامانه مدیریت وظایف تیمی با ASP.NET Core" });
 
+            // گواهینامه‌های نمونه.
             d.Certificates.Add(new Cert { Title = "برنامه‌نویسی پیشرفته C#", Issuer = "مکتب‌خونه", Date = "۱۴۰۳", Description = "" });
             d.Certificates.Add(new Cert { Title = "دوره Docker و کانتینرسازی", Issuer = "فرادرس", Date = "۱۴۰۲", Description = "" });
             d.Certificates.Add(new Cert { Title = "مدیریت پروژه چابک (Scrum)", Issuer = "LinkedIn Learning", Date = "۱۴۰۲", Description = "" });
 
+            // پژوهش نمونه.
             d.Research.Add("مقاله: بهینه‌سازی پرس‌وجوهای پایگاه داده در سامانه‌های گزارش‌گیری، کنفرانس ملی فناوری اطلاعات، ۱۴۰۳");
 
+            // زبان‌ها.
             d.Languages.Add(new LanguageItem { Name = "انگلیسی", Level = "پیشرفته" });
             d.Languages.Add(new LanguageItem { Name = "آلمانی", Level = "مقدماتی" });
 

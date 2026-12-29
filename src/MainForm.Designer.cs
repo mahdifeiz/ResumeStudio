@@ -1,5 +1,11 @@
+// ------------------------------------------------------------------
+// فایل طراحی فرم اصلی (تولیدشده توسط Windows Form Designer).
+// این فایل محل و ویژگی‌های کنترل‌های پنجره را تعریف می‌کند.
+// متن‌های فارسی اینجا مقدار پیش‌فرض هستند و با دکمه زبان ترجمه می‌شوند.
+// ------------------------------------------------------------------
 namespace ResumeStudio
 {
+    /// <summary>بخش طراحی فرم اصلی؛ منطق برنامه در MainForm.cs است.</summary>
     partial class MainForm
     {
         private System.ComponentModel.IContainer components = null;
@@ -15,9 +21,13 @@ namespace ResumeStudio
 
         #region Windows Form Designer generated code
 
+        /// <summary>ساخت و چیدمان همه کنترل‌های فرم.</summary>
         private void InitializeComponent()
         {
+            // شروع تغییرات چیدمان.
             this.SuspendLayout();
+
+            // ---- نوار ابزار بالا: دکمه‌های نمونه، باز کردن، ذخیره، خروجی، پیش‌نمایش ----
             this.topBar = new System.Windows.Forms.FlowLayoutPanel();
             this.topBar.AutoSize = true;
             this.topBar.Dock = System.Windows.Forms.DockStyle.Top;
@@ -76,6 +86,20 @@ namespace ResumeStudio
             this.btnPreview.Size = new System.Drawing.Size(75, 25);
             this.btnPreview.Text = "👁 پیش‌نمایش";
             this.btnPreview.Click += new System.EventHandler(this.btnPreview_Click);
+
+            // ---- دکمه تغییر زبان برنامه (فارسی / انگلیسی) ----
+            this.btnLang = new System.Windows.Forms.Button();
+            this.btnLang.AutoSize = true;
+            this.btnLang.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnLang.Location = new System.Drawing.Point(0, 0);
+            this.btnLang.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.btnLang.Name = "btnLang";
+            this.btnLang.Padding = new System.Windows.Forms.Padding(6, 2, 6, 2);
+            this.btnLang.Size = new System.Drawing.Size(75, 25);
+            this.btnLang.Text = "🌐 English";
+            this.btnLang.Click += new System.EventHandler(this.btnLang_Click);
+
+            // ---- بدنه اصلی: پنل بخش‌ها در یک سمت و تب‌های ویرایش در سمت دیگر ----
             this.splitMain = new System.Windows.Forms.SplitContainer();
             this.splitMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.splitMain.FixedPanel = System.Windows.Forms.FixedPanel.Panel1;
@@ -84,6 +108,7 @@ namespace ResumeStudio
             this.splitMain.Size = new System.Drawing.Size(1180, 693);
             this.splitMain.SplitterDistance = 285;
             this.splitMain.TabIndex = 0;
+            // ---- نوار وضعیت پایین پنجره ----
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this.statusStrip.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.statusStrip.Location = new System.Drawing.Point(0, 734);
@@ -95,6 +120,7 @@ namespace ResumeStudio
             this.statusLabel.Name = "statusLabel";
             this.statusLabel.Spring = true;
             this.statusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // ---- پنل بخش‌ها: فهرست بخش‌ها، راهنما و دکمه‌های بالا/پایین و عنوان ----
             this.panelSections = new System.Windows.Forms.Panel();
             this.panelSections.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelSections.Location = new System.Drawing.Point(0, 0);
@@ -168,6 +194,7 @@ namespace ResumeStudio
             this.txtSectionTitle.Size = new System.Drawing.Size(150, 23);
             this.txtSectionTitle.TabIndex = 0;
             this.txtSectionTitle.TextChanged += new System.EventHandler(this.txtSectionTitle_TextChanged);
+            // ---- تب‌های اصلی ویرایش رزومه ----
             this.tabsMain = new System.Windows.Forms.TabControl();
             this.tabsMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabsMain.Location = new System.Drawing.Point(0, 0);
@@ -175,6 +202,7 @@ namespace ResumeStudio
             this.tabsMain.Padding = new System.Drawing.Point(14, 5);
             this.tabsMain.Size = new System.Drawing.Size(891, 693);
             this.tabsMain.TabIndex = 0;
+            // تب اطلاعات پایه.
             this.tabBase = new System.Windows.Forms.TabPage();
             this.tabBase.Location = new System.Drawing.Point(4, 30);
             this.tabBase.Name = "tabBase";
@@ -182,6 +210,7 @@ namespace ResumeStudio
             this.tabBase.Size = new System.Drawing.Size(872, 656);
             this.tabBase.TabIndex = 0;
             this.tabBase.Text = "اطلاعات پایه";
+            // تب خلاصه (درباره من).
             this.tabSummary = new System.Windows.Forms.TabPage();
             this.tabSummary.Location = new System.Drawing.Point(4, 30);
             this.tabSummary.Name = "tabSummary";
@@ -189,6 +218,7 @@ namespace ResumeStudio
             this.tabSummary.Size = new System.Drawing.Size(872, 656);
             this.tabSummary.TabIndex = 1;
             this.tabSummary.Text = "خلاصه";
+            // تب مهارت‌ها.
             this.tabSkills = new System.Windows.Forms.TabPage();
             this.tabSkills.Location = new System.Drawing.Point(4, 30);
             this.tabSkills.Name = "tabSkills";
@@ -196,6 +226,7 @@ namespace ResumeStudio
             this.tabSkills.Size = new System.Drawing.Size(872, 656);
             this.tabSkills.TabIndex = 2;
             this.tabSkills.Text = "مهارت‌ها";
+            // تب سوابق شغلی.
             this.tabJobs = new System.Windows.Forms.TabPage();
             this.tabJobs.Location = new System.Drawing.Point(4, 30);
             this.tabJobs.Name = "tabJobs";
@@ -203,6 +234,7 @@ namespace ResumeStudio
             this.tabJobs.Size = new System.Drawing.Size(872, 656);
             this.tabJobs.TabIndex = 3;
             this.tabJobs.Text = "سوابق شغلی";
+            // تب تحصیلات.
             this.tabEdu = new System.Windows.Forms.TabPage();
             this.tabEdu.Location = new System.Drawing.Point(4, 30);
             this.tabEdu.Name = "tabEdu";
@@ -210,6 +242,7 @@ namespace ResumeStudio
             this.tabEdu.Size = new System.Drawing.Size(872, 656);
             this.tabEdu.TabIndex = 4;
             this.tabEdu.Text = "تحصیلات";
+            // تب گواهینامه‌ها.
             this.tabCerts = new System.Windows.Forms.TabPage();
             this.tabCerts.Location = new System.Drawing.Point(4, 30);
             this.tabCerts.Name = "tabCerts";
@@ -217,6 +250,7 @@ namespace ResumeStudio
             this.tabCerts.Size = new System.Drawing.Size(872, 656);
             this.tabCerts.TabIndex = 5;
             this.tabCerts.Text = "گواهینامه‌ها";
+            // تب پژوهش و مقالات.
             this.tabResearch = new System.Windows.Forms.TabPage();
             this.tabResearch.Location = new System.Drawing.Point(4, 30);
             this.tabResearch.Name = "tabResearch";
@@ -224,6 +258,7 @@ namespace ResumeStudio
             this.tabResearch.Size = new System.Drawing.Size(872, 656);
             this.tabResearch.TabIndex = 6;
             this.tabResearch.Text = "پژوهش و مقالات";
+            // تب زبان‌ها.
             this.tabLangs = new System.Windows.Forms.TabPage();
             this.tabLangs.Location = new System.Drawing.Point(4, 30);
             this.tabLangs.Name = "tabLangs";
@@ -231,6 +266,7 @@ namespace ResumeStudio
             this.tabLangs.Size = new System.Drawing.Size(872, 656);
             this.tabLangs.TabIndex = 7;
             this.tabLangs.Text = "زبان‌ها";
+            // تب رسانه (عکس و ویدیو).
             this.tabMedia = new System.Windows.Forms.TabPage();
             this.tabMedia.Location = new System.Drawing.Point(4, 30);
             this.tabMedia.Name = "tabMedia";
@@ -238,6 +274,7 @@ namespace ResumeStudio
             this.tabMedia.Size = new System.Drawing.Size(872, 656);
             this.tabMedia.TabIndex = 8;
             this.tabMedia.Text = "رسانه (عکس و ویدیو)";
+            // تب ظاهر و پانویس.
             this.tabAppearance = new System.Windows.Forms.TabPage();
             this.tabAppearance.Location = new System.Drawing.Point(4, 30);
             this.tabAppearance.Name = "tabAppearance";
@@ -1507,6 +1544,8 @@ namespace ResumeStudio
             this.topBar.Controls.Add(this.btnSave);
             this.topBar.Controls.Add(this.btnExport);
             this.topBar.Controls.Add(this.btnPreview);
+            // افزودن دکمه تغییر زبان به نوار ابزار بالا.
+            this.topBar.Controls.Add(this.btnLang);
             this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.statusLabel});
             this.panelSections.Controls.Add(this.lstSections);
@@ -1732,6 +1771,7 @@ namespace ResumeStudio
             this.splitMain.Panel2.ResumeLayout(false);
             this.splitMain.ResumeLayout(false);
             this.topBar.ResumeLayout(false);
+            // پایان تغییرات چیدمان.
             this.ResumeLayout(false);
         }
 
@@ -1743,6 +1783,8 @@ namespace ResumeStudio
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnExport;
         private System.Windows.Forms.Button btnPreview;
+        // دکمه تغییر زبان فارسی / انگلیسی.
+        private System.Windows.Forms.Button btnLang;
         private System.Windows.Forms.SplitContainer splitMain;
         private System.Windows.Forms.StatusStrip statusStrip;
         private System.Windows.Forms.ToolStripStatusLabel statusLabel;

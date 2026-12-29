@@ -8,7 +8,7 @@ if not exist "%CSC%" (
 )
 "%CSC%" -nologo -target:winexe -out:ResumeStudio.exe ^
   -r:System.dll -r:System.Core.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll ^
-  src\Json.cs src\Model.cs src\HtmlGenerator.cs src\MainForm.cs src\MainForm.Designer.cs src\Program.cs
+  src\Json.cs src\Model.cs src\Lang.cs src\HtmlGenerator.cs src\MainForm.cs src\MainForm.Designer.cs src\Program.cs
 if errorlevel 1 (
   echo BUILD FAILED
   exit /b 1
