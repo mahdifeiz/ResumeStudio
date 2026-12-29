@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<script>try{if(localStorage.getItem('resume-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+<script>window.__resumeThemeKey='resume-theme-dark';try{if((localStorage.getItem(window.__resumeThemeKey)||'dark')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 <title>مهسا کریمی | توسعه‌دهنده نرم‌افزار</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -458,7 +458,7 @@ function drawQr(canvas,text){
   function setTheme(light, save){
     if(light) root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme');
     themeLabel(light);
-    if(save){ try{ localStorage.setItem('resume-theme', light ? 'light' : 'dark'); }catch(e){} }
+    if(save){ try{ localStorage.setItem(window.__resumeThemeKey||'resume-theme', light ? 'light' : 'dark'); }catch(e){} }
   }
   setTheme(root.getAttribute('data-theme')==='light', false);
   if(tbtn) tbtn.addEventListener('click', function(){ setTheme(root.getAttribute('data-theme')!=='light', true); });
