@@ -1,9 +1,0 @@
-C:\Users\GFX\Desktop\ResumeStudio-main\ResumeStudio-main\bin\Debug\ResumeStudio.exe.config
-C:\Users\GFX\Desktop\ResumeStudio-main\ResumeStudio-main\bin\Debug\ResumeStudio.exe
-C:\Users\GFX\Desktop\ResumeStudio-main\ResumeStudio-main\bin\Debug\ResumeStudio.pdb
-C:\Users\GFX\Desktop\ResumeStudio-main\ResumeStudio-main\obj\Debug\ResumeStudio.csproj.AssemblyReference.cache
-C:\Users\GFX\Desktop\ResumeStudio-main\ResumeStudio-main\obj\Debug\ResumeStudio.MainForm.resources
-C:\Users\GFX\Desktop\ResumeStudio-main\ResumeStudio-main\obj\Debug\ResumeStudio.csproj.GenerateResource.cache
-C:\Users\GFX\Desktop\ResumeStudio-main\ResumeStudio-main\obj\Debug\ResumeStudio.csproj.CoreCompileInputs.cache
-C:\Users\GFX\Desktop\ResumeStudio-main\ResumeStudio-main\obj\Debug\ResumeStudio.exe
-C:\Users\GFX\Desktop\ResumeStudio-main\ResumeStudio-main\obj\Debug\ResumeStudio.pdb
