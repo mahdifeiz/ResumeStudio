@@ -1,0 +1,9 @@
+D:\AI\Resume\New folder\bin\Debug\ResumeStudio.exe.config
+D:\AI\Resume\New folder\bin\Debug\ResumeStudio.exe
+D:\AI\Resume\New folder\bin\Debug\ResumeStudio.pdb
+D:\AI\Resume\New folder\obj\Debug\ResumeStudio.csproj.AssemblyReference.cache
+D:\AI\Resume\New folder\obj\Debug\ResumeStudio.MainForm.resources
+D:\AI\Resume\New folder\obj\Debug\ResumeStudio.csproj.GenerateResource.cache
+D:\AI\Resume\New folder\obj\Debug\ResumeStudio.csproj.CoreCompileInputs.cache
+D:\AI\Resume\New folder\obj\Debug\ResumeStudio.exe
+D:\AI\Resume\New folder\obj\Debug\ResumeStudio.pdb
