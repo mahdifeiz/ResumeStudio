@@ -842,7 +842,7 @@ namespace ResumeStudio
             this.tabSummary.Padding = new System.Windows.Forms.Padding(3);
             this.tabSummary.Size = new System.Drawing.Size(867, 515);
             this.tabSummary.TabIndex = 1;
-            this.tabSummary.Text = "درباره من";
+            this.tabSummary.Text = "خلاصه";
             // 
             // pnlSummary
             // 
