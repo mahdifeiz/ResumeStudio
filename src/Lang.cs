@@ -115,6 +115,10 @@ namespace ResumeStudio
             { "انتخاب رنگ...", "Choose color..." },
             { "رنگ اصلی (کد رنگ):", "Accent color (hex code):" },
             { "نمونه: #7c5cff یا #14b8a6 — در خروجی HTML استفاده می‌شود.", "Example: #7c5cff or #14b8a6 — used in the HTML output." },
+            { "تم صفحه:", "Page theme:" },
+            { "تیره", "Dark" },
+            { "روشن", "Light" },
+            { "تم پیش‌فرض خروجی HTML؛ بازدیدکننده می‌تواند با دکمه تم در صفحه آن را عوض کند.", "Default theme of the HTML output; visitors can change it with the theme button on the page." },
             { "متن پانویس:", "Footer text:" },
             { "زیر بخش‌ها و بالای خط پایانی نمایش داده می‌شود.", "Shown below the sections and above the bottom line." },
 

@@ -64,7 +64,12 @@ namespace ResumeStudio
             sb.Append("<!DOCTYPE html>\n<html lang=\"fa\" dir=\"rtl\">\n<head>\n");
             sb.Append("<meta charset=\"utf-8\" />\n");
             sb.Append("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n");
-            sb.Append("<script>try{if(localStorage.getItem('resume-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>\n");
+            // تم پیش‌فرض از تنظیم «تم صفحه» در پروژه می‌آید؛ انتخاب ذخیره‌شده بازدیدکننده اولویت دارد.
+            bool lightTheme = (d.Theme ?? "") == "light";
+            string themeDefault = lightTheme ? "light" : "dark";
+            // کلید ذخیره انتخاب بازدیدکننده به تم پیش‌فرض پروژه وابسته است تا اگر پیش‌فرض
+            // در خروجی جدید عوض شد، انتخاب قدیمی مرورگر جلوی اعمال آن را نگیرد.
+            sb.Append("<script>window.__resumeThemeKey='resume-theme-").Append(themeDefault).Append("';try{if((localStorage.getItem(window.__resumeThemeKey)||'").Append(themeDefault).Append("')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>\n");
             sb.Append("<title>").Append(E(name + (title.Length > 0 ? " | " + title : ""))).Append("</title>\n");
             sb.Append("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n");
             sb.Append("<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n");
@@ -83,7 +88,8 @@ namespace ResumeStudio
                 string icon = IconOf(s.Key);
                 sb.Append("<a class=\"chip\" href=\"#sec-").Append(s.Key).Append("\">").Append(icon).Append(" ").Append(E(s.Title)).Append("</a>\n");
             }
-            sb.Append("</div><button id=\"qr-btn\" class=\"btn ghost qr-only\" type=\"button\" aria-label=\"نمایش کیوآرکد صفحه\">\uD83D\uDCF1 کیوآرکد</button><button id=\"theme-btn\" class=\"btn ghost\" type=\"button\" aria-label=\"تغییر تم روشن و تیره\">\u2600\uFE0F تم روشن</button><button class=\"btn\" type=\"button\" onclick=\"window.print()\">\uD83D\uDDA8\uFE0F چاپ / PDF</button></div></nav>\n");
+            string themeBtn = lightTheme ? "\uD83C\uDF19 تم تیره" : "\u2600\uFE0F تم روشن";
+            sb.Append("</div><button id=\"qr-btn\" class=\"btn ghost qr-only\" type=\"button\" aria-label=\"نمایش کیوآرکد صفحه\">\uD83D\uDCF1 کیوآرکد</button><button id=\"theme-btn\" class=\"btn ghost\" type=\"button\" aria-label=\"تغییر تم روشن و تیره\">").Append(themeBtn).Append("</button><button class=\"btn\" type=\"button\" onclick=\"window.print()\">\uD83D\uDDA8\uFE0F چاپ / PDF</button></div></nav>\n");
 
             sb.Append("<main class=\"wrap\">\n");
 
@@ -852,7 +858,7 @@ function drawQr(canvas,text){
   function setTheme(light, save){
     if(light) root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme');
     themeLabel(light);
-    if(save){ try{ localStorage.setItem('resume-theme', light ? 'light' : 'dark'); }catch(e){} }
+    if(save){ try{ localStorage.setItem(window.__resumeThemeKey||'resume-theme', light ? 'light' : 'dark'); }catch(e){} }
   }
   setTheme(root.getAttribute('data-theme')==='light', false);
   if(tbtn) tbtn.addEventListener('click', function(){ setTheme(root.getAttribute('data-theme')!=='light', true); });

@@ -135,6 +135,8 @@ namespace ResumeStudio
         public string Photo = "";
         public bool ShowPhoto = true;
         public string Accent = "#7c5cff";
+        // تم پیش‌فرض خروجی HTML: dark یا light.
+        public string Theme = "dark";
         public string Footer = "";
         public string Summary = "";
 
@@ -231,6 +233,7 @@ namespace ResumeStudio
             root["photo"] = d.Photo ?? "";
             root["showPhoto"] = d.ShowPhoto;
             root["accent"] = d.Accent ?? "";
+            root["theme"] = d.Theme == "light" ? "light" : "dark";
             root["footer"] = d.Footer ?? "";
             root["summary"] = d.Summary ?? "";
 
@@ -356,6 +359,7 @@ namespace ResumeStudio
             d.Photo = S(root, "photo");
             d.ShowPhoto = B(root, "showPhoto", true);
             d.Accent = S(root, "accent", "#7c5cff");
+            d.Theme = S(root, "theme") == "light" ? "light" : "dark";
             d.Footer = S(root, "footer");
             d.Summary = S(root, "summary");
 

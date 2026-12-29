@@ -95,6 +95,13 @@ namespace ResumeStudio
             cboMediaType.Items.Add(Lang.T("ویدیو"));
             cboMediaType.SelectedIndex = mediaIdx;
 
+            // ترجمه اقلام کادر انتخاب تم صفحه بدون تغییر انتخاب فعلی.
+            int themeIdx = cboTheme.SelectedIndex;
+            cboTheme.Items.Clear();
+            cboTheme.Items.Add(Lang.T("تیره"));
+            cboTheme.Items.Add(Lang.T("روشن"));
+            cboTheme.SelectedIndex = themeIdx;
+
             _loading = false;
 
             // بازسازی فهرست‌ها تا متن‌های نمایشی (مثل «بدون عنوان») به‌روز شوند.
@@ -613,6 +620,13 @@ namespace ResumeStudio
             _data.Footer = txtFooter.Text;
         }
 
+        /// <summary>تغییر تم پیش‌فرض خروجی بین تیره و روشن.</summary>
+        private void cboTheme_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_loading) return;
+            _data.Theme = cboTheme.SelectedIndex == 1 ? "light" : "dark";
+        }
+
         /// <summary>انتخاب رنگ اصلی از کادر انتخاب رنگ ویندوز.</summary>
         private void btnPickColor_Click(object sender, EventArgs e)
         {
@@ -829,6 +843,7 @@ namespace ResumeStudio
             // ظاهر و پانویس.
             txtAccent.Text = _data.Accent;
             txtFooter.Text = _data.Footer;
+            cboTheme.SelectedIndex = _data.Theme == "light" ? 1 : 0;
 
             // انتخاب اولین بخش.
             _selSection = _data.Sections.Count > 0 ? 0 : -1;
