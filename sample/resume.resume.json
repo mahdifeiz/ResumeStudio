@@ -1,0 +1,160 @@
+{
+  "name": "مهسا کریمی",
+  "title": "توسعه‌دهنده نرم‌افزار",
+  "tagline": "ساخت وب‌اپلیکیشن‌های سریع و تمیز با C# و .NET",
+  "photo": "",
+  "showPhoto": true,
+  "accent": "#6c8cff",
+  "footer": "این رزومه با استودیو رزومه ساخته شده است.",
+  "summary": "توسعه‌دهنده نرم‌افزار با ۴ سال تجربه در طراحی و توسعه وب‌اپلیکیشن‌های سازمانی با C# و ASP.NET Core. علاقه‌مند به کد تمیز، تست خودکار و تجربه کاربری خوب. تجربه کار تیمی در پروژه‌های چابک و ارتباط مؤثر با تیم محصول.",
+  "contacts": [
+    {
+      "label": "شماره تماس",
+      "value": "۰۹۱۲ ۰۰۰ ۰۰۰۰",
+      "url": "tel:+989120000000"
+    },
+    {
+      "label": "ایمیل",
+      "value": "mahsa@example.com",
+      "url": "mailto:mahsa@example.com"
+    },
+    {
+      "label": "شهر",
+      "value": "تهران",
+      "url": ""
+    },
+    {
+      "label": "لینکدین",
+      "value": "linkedin.com/in/mahsa-karimi",
+      "url": "https://linkedin.com/in/mahsa-karimi"
+    },
+    {
+      "label": "گیت‌هاب",
+      "value": "github.com/mahsakarimi",
+      "url": "https://github.com/mahsakarimi"
+    }
+  ],
+  "skills": [
+    {
+      "category": "زبان‌ها و چارچوب‌ها",
+      "items": "C#، .NET 8، ASP.NET Core، Entity Framework Core، JavaScript، TypeScript"
+    },
+    {
+      "category": "پایگاه داده",
+      "items": "SQL Server، PostgreSQL، Redis"
+    },
+    {
+      "category": "ابزارها",
+      "items": "Git، Docker، Azure DevOps، REST API، xUnit"
+    },
+    {
+      "category": "مهارت‌های نرم",
+      "items": "کار تیمی، حل مسئله، مستندسازی"
+    }
+  ],
+  "experience": [
+    {
+      "role": "توسعه‌دهنده ارشد نرم‌افزار",
+      "org": "شرکت داده‌پردازان آریا",
+      "location": "تهران",
+      "period": "۱۴۰۲ تا اکنون",
+      "bullets": "طراحی و پیاده‌سازی سرویس‌های وب REST با ASP.NET Core برای بیش از ۵۰ هزار کاربر روزانه\nبازنویسی ماژول گزارش‌گیری و کاهش زمان تولید گزارش از ۴۰ ثانیه به ۶ ثانیه\nراه‌اندازی تست‌های خودکار و کاهش خطاهای نسخه جدید تا ۳۵ درصد\nمنتورینگ دو توسعه‌دهنده جوان و بازبینی کد تیم"
+    },
+    {
+      "role": "توسعه‌دهنده نرم‌افزار",
+      "org": "استارتاپ فناوران پارس",
+      "location": "تهران",
+      "period": "۱۴۰۰ تا ۱۴۰۲",
+      "bullets": "توسعه پنل مدیریت فروشگاه اینترنتی با ASP.NET MVC و SQL Server\nپیاده‌سازی درگاه پرداخت و سیستم ارسال خودکار پیامک\nهمکاری با تیم طراحی برای بهبود سرعت بارگذاری صفحات"
+    }
+  ],
+  "education": [
+    {
+      "degree": "کارشناسی مهندسی نرم‌افزار",
+      "school": "دانشگاه تهران",
+      "period": "۱۳۹۶ تا ۱۴۰۰",
+      "description": "پروژه پایانی: سامانه مدیریت وظایف تیمی با ASP.NET Core"
+    }
+  ],
+  "certificates": [
+    {
+      "title": "برنامه‌نویسی پیشرفته C#",
+      "issuer": "مکتب‌خونه",
+      "date": "۱۴۰۳",
+      "description": ""
+    },
+    {
+      "title": "دوره Docker و کانتینرسازی",
+      "issuer": "فرادرس",
+      "date": "۱۴۰۲",
+      "description": ""
+    },
+    {
+      "title": "مدیریت پروژه چابک (Scrum)",
+      "issuer": "LinkedIn Learning",
+      "date": "۱۴۰۲",
+      "description": ""
+    }
+  ],
+  "research": [
+    "مقاله: بهینه‌سازی پرس‌وجوهای پایگاه داده در سامانه‌های گزارش‌گیری، کنفرانس ملی فناوری اطلاعات، ۱۴۰۳"
+  ],
+  "languages": [
+    {
+      "name": "انگلیسی",
+      "level": "پیشرفته"
+    },
+    {
+      "name": "آلمانی",
+      "level": "مقدماتی"
+    }
+  ],
+  "media": [],
+  "sections": [
+    {
+      "key": "contact",
+      "title": "اطلاعات تماس",
+      "visible": true
+    },
+    {
+      "key": "summary",
+      "title": "درباره من",
+      "visible": true
+    },
+    {
+      "key": "skills",
+      "title": "مهارت‌ها",
+      "visible": true
+    },
+    {
+      "key": "experience",
+      "title": "سوابق شغلی",
+      "visible": true
+    },
+    {
+      "key": "education",
+      "title": "تحصیلات",
+      "visible": true
+    },
+    {
+      "key": "certificates",
+      "title": "گواهینامه‌ها",
+      "visible": true
+    },
+    {
+      "key": "research",
+      "title": "پژوهش و مقالات",
+      "visible": true
+    },
+    {
+      "key": "languages",
+      "title": "زبان‌ها",
+      "visible": true
+    },
+    {
+      "key": "media",
+      "title": "رسانه و گالری",
+      "visible": true
+    }
+  ]
+}
