@@ -64,12 +64,12 @@ namespace ResumeStudio
             sb.Append("<!DOCTYPE html>\n<html lang=\"").Append(Lang.IsFa ? "fa" : "en").Append("\" dir=\"").Append(Lang.IsFa ? "rtl" : "ltr").Append("\">\n<head>\n");
             sb.Append("<meta charset=\"utf-8\" />\n");
             sb.Append("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n");
-            // تم پیش‌فرض از تنظیم «تم صفحه» در پروژه می‌آید؛ انتخاب ذخیره‌شده بازدیدکننده اولویت دارد.
+            // تم پیش‌فرض از تنظیم «تم صفحه» در پروژه می‌آید؛ انتخاب ذخیره‌شده بازدیدکننده فقط اگر با همان پیش‌فرض ذخیره شده باشد اولویت دارد.
             bool lightTheme = (d.Theme ?? "") == "light";
             string themeDefault = lightTheme ? "light" : "dark";
-            // کلید ذخیره انتخاب بازدیدکننده به تم پیش‌فرض پروژه وابسته است تا اگر پیش‌فرض
-            // در خروجی جدید عوض شد، انتخاب قدیمی مرورگر جلوی اعمال آن را نگیرد.
-            sb.Append("<script>window.__resumeThemeKey='resume-theme-").Append(themeDefault).Append("';try{if((localStorage.getItem(window.__resumeThemeKey)||'").Append(themeDefault).Append("')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>\n");
+            // انتخاب بازدیدکننده همراه پیش‌فرض ذخیره می‌شود تا اگر پیش‌فرض خروجی جدید عوض شد،
+            // انتخاب قدیمی مرورگر جلوی اعمال پیش‌فرض جدید را نگیرد.
+            sb.Append("<script>try{var __rd='").Append(themeDefault).Append("';var __rk='resume-theme';var __rs=localStorage.getItem(__rk);var __rd0=localStorage.getItem('resume-theme-default');if((__rs==='light'||__rs==='dark')&&__rd0===__rd){if(__rs==='light')document.documentElement.setAttribute('data-theme','light');}else{if(__rd==='light')document.documentElement.setAttribute('data-theme','light');}window.__resumeThemeKey=__rk;window.__resumeThemeDefault=__rd;}catch(e){}</script>\n");
             sb.Append("<title>").Append(E(name + (title.Length > 0 ? " | " + title : ""))).Append("</title>\n");
             sb.Append("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n");
             sb.Append("<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n");
@@ -869,7 +869,7 @@ function drawQr(canvas,text){
   function setTheme(light, save){
     if(light) root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme');
     themeLabel(light);
-    if(save){ try{ localStorage.setItem(window.__resumeThemeKey||'resume-theme', light ? 'light' : 'dark'); }catch(e){} }
+    if(save){ try{ localStorage.setItem(window.__resumeThemeKey||'resume-theme', light ? 'light' : 'dark'); localStorage.setItem('resume-theme-default', window.__resumeThemeDefault||'dark'); }catch(e){} }
   }
   setTheme(root.getAttribute('data-theme')==='light', false);
   if(tbtn) tbtn.addEventListener('click', function(){ setTheme(root.getAttribute('data-theme')!=='light', true); });
